@@ -33,6 +33,7 @@ This is a permission which I have stored in the database and associated with a r
  
 You may make your own templates (using the Tempest Tools ArrayHelper), but the package comes with the following templates already available for use.
  ```
+use TempestTools\Common\Laravel\Utility\Extractor;
 class PermissionsTemplates{
    const URI = '?{{:' . Extractor::EXTRACTOR_KEY_NAME . ':route:uri}}';
    const URI_AND_REQUEST_METHOD = '?{{:' . Extractor::EXTRACTOR_KEY_NAME . ':route:uri}}:{{:' . Extractor::EXTRACTOR_KEY_NAME . ':request:method}}';
