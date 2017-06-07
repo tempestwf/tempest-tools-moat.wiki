@@ -1,0 +1,78 @@
+### Forward:
+ 
+Tempest Tools ACL Middleware uses the Tempest Tools ArrayHelper to handle it’s templating. Please see the documentation here for more details:
+ 
+https://github.com/tempestwf/tempest-tools-common/wiki
+ 
+The goal of the project is to allow you place simple templates on your routes to check if the current user has permission to access that route. Permissions are stored in the database and attached to Users and Roles (ALA: laravel-doctrine/acl standard functionality).
+ 
+A knowledge of laravel-doctrine/acl is expected by readers of this documentation.
+ 
+## Sample Usage
+ 
+A sample route looks like this:
+ ```
+$api->version(
+  'V1',
+  [
+     'middleware' => ['api.auth', 'acl'],
+     'provider'   => 'V1',
+       'permissions' => [PermissionsTemplates::URI_AND_REQUEST_METHOD]
+  ],
+  function () use ($api)
+  {
+     $api->get('auth/me', 'App\API\V1\Controllers\UserController@me');
+  }
+);
+ ```
+The PermissionsTemplate referenced will automatically evaluate to: auth/me:GET
+ 
+This is a permission which I have stored in the database and associated with a role which I have applied to my user.
+ 
+## Templates
+ 
+You may make your own templates (using the Tempest Tools ArrayHelper), but the package comes with the following templates already available for use.
+ ```
+class PermissionsTemplates{
+   const URI = '?{{:' . Extractor::EXTRACTOR_KEY_NAME . ':route:uri}}';
+   const URI_AND_REQUEST_METHOD = '?{{:' . Extractor::EXTRACTOR_KEY_NAME . ':route:uri}}:{{:' . Extractor::EXTRACTOR_KEY_NAME . ':request:method}}';
+   const ACTION_NAME = '?{{:' . Extractor::EXTRACTOR_KEY_NAME . ':route:actionName}}';
+   const ACTION_NAME_AND_REQUEST_METHOD = '?{{:' . Extractor::EXTRACTOR_KEY_NAME . ':route:actionName}}:{{:' . Extractor::EXTRACTOR_KEY_NAME . ':request:method}}';
+   const DOMAIN = '?{{:' . Extractor::EXTRACTOR_KEY_NAME . ':route:domain}}';
+   const ENVIRONMENT = '?{{:' . Extractor::EXTRACTOR_KEY_NAME . ':environment}}';
+}
+ ```
+Using the provided functionality to check permissions outside of the middleware:
+ 
+To check permissions for a user or a role outside of the middleware please see the following:
+ 
+On a repo use the HasPermissionsQueryTrait:
+ ```
+**
+* A method that checks if the current entity the trait is applied to has permissions that match the names passed
+*
+* @param HasId $entity
+* @param  array $names
+* @param  bool $requireAll
+* @return bool
+* @throws \RuntimeException
+*/
+public function hasPermissionTo(HasId $entity, array $names, bool $requireAll = false) : bool
+ ```
+ 
+On an entity use the HasPermissionsOptimizedTrait:
+
+ ```
+/**
+* A method that checks if the current entity the trait is applied to has permissions that match the names passed
+*
+* @param  array $names
+* @param  bool $requireAll
+* @return bool
+* @throws \RuntimeException
+* @internal param Entity $entity
+*/
+public function hasPermissionTo($names, $requireAll = false) : bool
+ ```
+ 
+Please reference the code for additional documentation in the doc blocks.
