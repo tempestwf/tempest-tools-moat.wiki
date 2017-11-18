@@ -17,7 +17,7 @@ $api->version(
   [
      'middleware' => ['api.auth', 'acl'],
      'provider'   => 'V1',
-       'permissions' => [PermissionsTemplates::URI_AND_REQUEST_METHOD]
+     'permissions' => [PermissionsTemplates::URI_AND_REQUEST_METHOD]
   ],
   function () use ($api)
   {
