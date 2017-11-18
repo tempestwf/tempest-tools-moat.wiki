@@ -11,20 +11,20 @@ A knowledge of laravel-doctrine/acl is expected by readers of this documentation
 ## Sample Usage
  
 A sample route looks like this:
- ```
+```
 $api->version(
-  'V1',
-  [
-     'middleware' => ['api.auth', 'acl'],
-     'provider'   => 'V1',
-     'permissions' => [PermissionsTemplates::URI_AND_REQUEST_METHOD]
-  ],
-  function () use ($api)
-  {
-     $api->get('auth/me', 'App\API\V1\Controllers\UserController@me');
-  }
+	'V1',
+	[
+		'middleware' => ['api.auth', 'basic.extractor', 'acl'],
+		'provider'   => 'V1',
+		'permissions' => [ArrayExpressionBuilder::template(PermissionsTemplatesConstants::URI_AND_REQUEST_METHOD)]
+	],
+	function () use ($api)
+	{
+		$api->get('auth/me', 'App\API\V1\Controllers\UserController@me');
+	}
 );
- ```
+```
 The PermissionsTemplate referenced will automatically evaluate to: auth/me:GET
  
 This is a permission which I have stored in the database and associated with a role which I have applied to my user.
@@ -32,6 +32,9 @@ This is a permission which I have stored in the database and associated with a r
 ## Templates
  
 You may make your own templates (using the Tempest Tools ArrayHelper), but the package comes with the following templates already available for use.
+
+The templates use string paths to the information that is extracted into an ArrayHelper by the [Laravel-Request-Extractor](https://github.com/tempestwf/tempest-tools-common/wiki/Laravel-Request-Extractor-Documentation)
+
  ```
 use TempestTools\Common\Laravel\Utility\Extractor;
 class PermissionsTemplates{
@@ -64,8 +67,8 @@ class PermissionsTemplates{
      */
     const ENVIRONMENT = '{{:' . CommonArrayObjectKeyConstants::FRAMEWORK_KEY_NAME . ':environment}}';
 }
- ```
-##Using the provided functionality to check permissions outside of the middleware:
+```
+## Using the provided functionality to check permissions outside of the middleware:
  
 To check permissions for a user or a role outside of the middleware please see the following:
  
