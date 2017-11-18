@@ -607,39 +607,39 @@ Here is an example of the skeletons migrations:
 
 ```
 $authenticatePerm = new Permission();
-        $authenticatePerm->setName('auth/authenticate:POST');
-        $refreshPerm = new Permission();
-        $refreshPerm->setName('auth/refresh:GET');
-        $mePerm = new Permission();
-        $mePerm->setName('auth/me:GET');
+$authenticatePerm->setName('auth/authenticate:POST');
+$refreshPerm = new Permission();
+$refreshPerm->setName('auth/refresh:GET');
+$mePerm = new Permission();
+$mePerm->setName('auth/me:GET');
 
-        $userRole = new Role();
-        $userRole->setName('user');
-        $userRole->addPermission($refreshPerm);
-        $userRole->addPermission($mePerm);
-        //$userRole->setPermissions(new ArrayCollection([$refreshPerm, $mePerm]));
-        $adminRole = new Role();
-        $adminRole->setName('admin');
-        $superAdminRole = new Role();
-        $superAdminRole->setName('super-admin');
+$userRole = new Role();
+$userRole->setName('user');
+$userRole->addPermission($refreshPerm);
+$userRole->addPermission($mePerm);
+//$userRole->setPermissions(new ArrayCollection([$refreshPerm, $mePerm]));
+$adminRole = new Role();
+$adminRole->setName('admin');
+$superAdminRole = new Role();
+$superAdminRole->setName('super-admin');
 
-        /** @var User $baseUser */
-        $baseUser = $this->em->getRepository(User::class)->find(1);
-        $baseUser->addRole($userRole);
-        $baseUser->addRole($adminRole);
-        $baseUser->addRole($superAdminRole);
+/** @var User $baseUser */
+$baseUser = $this->em->getRepository(User::class)->find(1);
+$baseUser->addRole($userRole);
+$baseUser->addRole($adminRole);
+$baseUser->addRole($superAdminRole);
 
-        $this->em->persist($authenticatePerm);
-        $this->em->persist($refreshPerm);
-        $this->em->persist($mePerm);
+$this->em->persist($authenticatePerm);
+$this->em->persist($refreshPerm);
+$this->em->persist($mePerm);
 
-        $this->em->persist($userRole);
-        $this->em->persist($adminRole);
-        $this->em->persist($superAdminRole);
+$this->em->persist($userRole);
+$this->em->persist($adminRole);
+$this->em->persist($superAdminRole);
 
-        $this->em->persist($baseUser);
+$this->em->persist($baseUser);
 
-        $this->em->flush();
+$this->em->flush();
 ```
 
 The Skeleton applications Role Repository also has convenience methods in place for adding these.
