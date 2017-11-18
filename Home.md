@@ -1,10 +1,10 @@
 ### Forward:
  
-Tempest Tools ACL Middleware uses the Tempest Tools ArrayHelper to handle it’s templating. Please see the documentation here for more details:
+Tempest Tools Moat uses the Tempest Tools ArrayHelper to handle it’s templating. Please see the documentation here for more details:
  
-https://github.com/tempestwf/tempest-tools-common/wiki
+[tempest-tools-common](https://github.com/tempestwf/tempest-tools-common/wiki)
  
-The goal of the project is to allow you place simple templates on your routes to check if the current user has permission to access that route. Permissions are stored in the database and attached to Users and Roles (ALA: laravel-doctrine/acl standard functionality).
+The goal of the project is to allow you place simple templates on your routes to check if the current user has permission to access that route. Permissions are stored in the database and attached to Users and Roles (ALA: laravel-doctrine/acl standard functionality -- though the current version of Moat is no longer dependant on laravel-doctrine/acl).
  
 A knowledge of laravel-doctrine/acl is expected by readers of this documentation.
  
@@ -35,15 +35,37 @@ You may make your own templates (using the Tempest Tools ArrayHelper), but the p
  ```
 use TempestTools\Common\Laravel\Utility\Extractor;
 class PermissionsTemplates{
-   const URI = '?{{:' . Extractor::EXTRACTOR_KEY_NAME . ':route:uri}}';
-   const URI_AND_REQUEST_METHOD = '?{{:' . Extractor::EXTRACTOR_KEY_NAME . ':route:uri}}:{{:' . Extractor::EXTRACTOR_KEY_NAME . ':request:method}}';
-   const ACTION_NAME = '?{{:' . Extractor::EXTRACTOR_KEY_NAME . ':route:actionName}}';
-   const ACTION_NAME_AND_REQUEST_METHOD = '?{{:' . Extractor::EXTRACTOR_KEY_NAME . ':route:actionName}}:{{:' . Extractor::EXTRACTOR_KEY_NAME . ':request:method}}';
-   const DOMAIN = '?{{:' . Extractor::EXTRACTOR_KEY_NAME . ':route:domain}}';
-   const ENVIRONMENT = '?{{:' . Extractor::EXTRACTOR_KEY_NAME . ':environment}}';
+    /**
+     * URI of the request
+     */
+    const URI = '{{:' . CommonArrayObjectKeyConstants::FRAMEWORK_KEY_NAME . ':route:uri}}';
+    /**
+     * URI of the request adding a slash at the front. Dingo with Laravel proves unreliable as to whether or not a proceeding slash is added it to the URIs it detects from the request. This template lets you compensate for that unreliability
+     */
+    const URI_FORCE_FIRST_SLASH = '/{{:' . CommonArrayObjectKeyConstants::FRAMEWORK_KEY_NAME . ':route:uri}}';
+    /**
+     * URI of the request with a ':' method of the request appended to it
+     */
+    const URI_AND_REQUEST_METHOD = '{{:' . CommonArrayObjectKeyConstants::FRAMEWORK_KEY_NAME . ':route:uri}}:{{:' . CommonArrayObjectKeyConstants::FRAMEWORK_KEY_NAME . ':request:method}}';
+    /**
+     * The controller action of the request
+     */
+    const ACTION_NAME = '{{:' . CommonArrayObjectKeyConstants::FRAMEWORK_KEY_NAME . ':route:actionName}}';
+    /**
+     * The controller action of the request with a ':' method of the request appended to it
+     */
+    const ACTION_NAME_AND_REQUEST_METHOD = '{{:' . CommonArrayObjectKeyConstants::FRAMEWORK_KEY_NAME . ':route:actionName}}:{{:' . CommonArrayObjectKeyConstants::FRAMEWORK_KEY_NAME . ':request:method}}';
+    /**
+     * The domain name of the request
+     */
+    const DOMAIN = '{{:' . CommonArrayObjectKeyConstants::FRAMEWORK_KEY_NAME . ':route:domain}}';
+    /**
+     * Environment name of the application
+     */
+    const ENVIRONMENT = '{{:' . CommonArrayObjectKeyConstants::FRAMEWORK_KEY_NAME . ':environment}}';
 }
  ```
-Using the provided functionality to check permissions outside of the middleware:
+##Using the provided functionality to check permissions outside of the middleware:
  
 To check permissions for a user or a role outside of the middleware please see the following:
  
