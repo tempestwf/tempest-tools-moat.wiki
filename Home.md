@@ -35,6 +35,8 @@ You may make your own templates (using the Tempest Tools ArrayHelper), but the p
 
 The templates use string paths to the information that is extracted into an ArrayHelper by the [Laravel-Request-Extractor](https://github.com/tempestwf/tempest-tools-common/wiki/Laravel-Request-Extractor-Documentation)
 
+For instance this template: "PermissionsTemplatesConstants::URI_AND_REQUEST_METHOD" evalulates to: "auth/me:GET"
+
  ```
 use TempestTools\Common\Laravel\Utility\Extractor;
 class PermissionsTemplates{
